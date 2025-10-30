@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nazakat Hotel — Demo</title>
+<meta name="description" content="Nazakat Hotel — demo site with booking, feedback, simple auth & wallet (client-side). Replace placeholders with your Formspree IDs and LinkedIn URL.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#1f6feb;
+  --dark:#0b3b4a;
+  --muted:#6b7280;
+  --cta:#ff914d;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Poppins',system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:#111;background:#f6f8fb}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+
+/* Header */
+.header {
+  background-image: linear-gradient(180deg, rgba(3,10,17,0.35), rgba(3,10,17,0.35)), url('https://images.unsplash.com/photo-1501117716987-c8e9a7c7b2a6?auto=format&fit=crop&w=1800&q=70');
+  background-size:cover;background-position:center;
+  color:#fff;padding:40px 0 80px;position:relative;
+}
+.header .nav {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 0;
+}
+.brand{font-weight:700;font-size:20px;letter-spacing:0.2px}
+.nav-left{display:flex;gap:18px;align-items:center}
+.nav-left a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:500;padding:8px;border-radius:8px}
+.nav-left a:hover{background:rgba(255,255,255,0.06)}
+.actions{display:flex;gap:10px;align-items:center}
+.linked{background:#0077b5;padding:8px 12px;border-radius:8px;color:#fff;text-decoration:none;font-weight:600}
+.login-btn{background:var(--cta);color:#fff;padding:8px 14px;border-radius:999px;border:0;cursor:pointer;font-weight:600;box-shadow:0 6px 18px rgba(255,145,77,0.18)}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 18px 64px}
+.hero h1{font-size:40px;margin:0 0 10px;line-height:1.05}
+.hero p{margin:0;color:rgba(235,245,255,0.9);font-weight:300;max-width:820px}
+
+/* Sections */
+main{max-width:1100px;margin:-40px auto 40px;padding:0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;padding:14px;border-radius:12px;box-shadow:0 8px 30px rgba(10,15,30,0.06)}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+h2{margin:0 0 12px}
+.price{font-weight:700;color:var(--dark)}
+.muted{color:var(--muted)}
+.center{text-align:center}
+
+/* Menu */
+.menu-list{display:grid;gap:12px}
+.menu-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;background:#fff;box-shadow:0 6px 18px rgba(10,15,30,0.04)}
+
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+
+/* Forms */
+.form-card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(10,15,30,0.06)}
+form{display:flex;flex-direction:column;gap:10px}
+input,select,textarea{padding:10px;border-radius:8px;border:1px solid #e6e9ef;font-size:0.96rem}
+button[type="submit"],button.action{padding:10px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer;font-weight:600}
+.small{font-size:0.9rem;color:var(--muted)}
+
+/* Account area */
+.account{display:grid;gap:10px}
+.wallet{display:flex;justify-content:space-between;align-items:center;padding:10px;background:#fff;border-radius:8px}
+.actions-row{display:flex;gap:8px}
+
+/* Login modal */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(2,6,23,0.55);z-index:999;align-items:center;justify-content:center;padding:18px}
+.modal{background:#fff;border-radius:12px;padding:18px;width:360px;max-width:96%;position:relative;box-shadow:0 18px 50px rgba(2,6,23,0.4)}
+.modal h3{margin:0 0 8px}
+.modal .close-x{position:absolute;right:12px;top:10px;font-size:20px;cursor:pointer;color:#333}
+.modal input{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;margin-bottom:8px}
+.modal .row{display:flex;gap:8px}
+.modal button{flex:1;padding:10px;border-radius:8px;border:0;background:var(--dark);color:#fff;cursor:pointer}
+
+/* Footer */
+footer{padding:24px 0;text-align:center;color:var(--muted)}
+
+/* Responsive */
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:30px}.hero{padding:28px 12px 48px}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.nav-left{display:none}.hero h1{font-size:24px}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap nav">
+    <div class="nav-left">
+      <div class="brand">Nazakat Hotel</div>
+      <a href="#rooms">Rooms</a>
+      <a href="#menu">Restaurant</a>
+      <a href="#booking">Booking</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="actions">
+      <a id="linkedin-btn" class="linked" href="#" target="_blank">LinkedIn</a>
+      <button id="openLogin" class="login-btn" aria-haspopup="dialog">Login</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="wrap">
+      <h1>Serene stays. Honest prices.</h1>
+      <p>Comfortable rooms, real photos, a simple booking flow — no drama. Booking & feedback are configured to Formspree. Replace the form IDs in the script at the bottom before publishing.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="rooms">
+    <div class="section-title">
+      <h2>Rooms & Pricing</h2>
+      <div class="small muted">All rooms include free WiFi & breakfast</div>
+    </div>
+
+    <div class="grid">
+      <div class="card" id="room-deluxe">
+        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Deluxe Room">
+
+        <h3>Deluxe Room</h3>
+        <p class="muted">King bed • City view • 28m²</p>
+        <p class="price">₨ 14,000 / night</p>
+        <div class="actions-row"><button class="action" onclick="prefill('Deluxe Room')">Book</button></div>
+      </div>
+
+      <div class="card" id="room-suite">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=60" alt="Executive Suite">
+        <h3>Executive Suite</h3>
+        <p class="muted">Lounge • Work desk • 45m²</p>
+        <p class="price">₨ 26,000 / night</p>
+        <div class="actions-row"><button class="action" onclick="prefill('Executive Suite')">Book</button></div>
+      </div>
+
+      <div class="card" id="room-presidential">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=60" alt="Presidential Suite">
+        <h3>Presidential Suite</h3>
+        <p class="muted">Private balcony • Butler service • 120m²</p>
+        <p class="price">₨ 55,000 / night</p>
+        <div class="actions-row"><button class="action" onclick="prefill('Presidential Suite')">Book</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" style="margin-top:26px">
+    <div class="section-title">
+      <h2>Restaurant Menu</h2>
+      <div class="small muted">Fresh local ingredients, honest portions</div>
+    </div>
+    <div class="menu-list">
+      <div class="menu-item"><div>Continental Breakfast</div><div class="muted">₨ 3,000</div></div>
+      <div class="menu-item"><div>Grilled Salmon</div><div class="muted">₨ 4,500</div></div>
+      <div class="menu-item"><div>Steak Dinner</div><div class="muted">₨ 6,000</div></div>
+      <div class="menu-item"><div>Vegetarian Platter</div><div class="muted">₨ 3,500</div></div>
+    </div>
+  </section>
+
+  <section id="booking" style="margin-top:26px">
+    <div class="section-title">
+      <h2>Book Your Stay</h2>
+      <div class="small muted">We’ll email you a confirmation (Formspree must be configured)</div>
+    </div>
+
+    <div class="form-card">
+      <form id="bookingForm">
+        <label class="small">Full name *</label>
+        <input name="name" id="b_name" required>
+
+        <label class="small">Contact (email or WhatsApp number) *</label>
+        <input name="contact" id="b_contact" placeholder="email@example.com or +92300XXXXXXX" required>
+
+        <label class="small">Room *</label>
+        <select name="room" id="b_room" required>
+          <option>Deluxe Room</option>
+          <option>Executive Suite</option>
+          <option>Presidential Suite</option>
+        </select>
+
+        <div style="display:flex;gap:8px">
+          <div style="flex:1"><label class="small">Check-in</label><input type="date" name="checkin" id="b_checkin" required></div>
+          <div style="flex:1"><label class="small">Check-out</label><input type="date" name="checkout" id="b_checkout" required></div>
+        </div>
+
+        <label class="small">Notes</label>
+        <textarea name="notes" id="b_notes" rows="3"></textarea>
+
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button type="button" id="sendBooking" class="action">Send Booking</button>
+          <button type="button" onclick="prefill('Deluxe Room')" style="background:#f3f4f6;color:#111;border-radius:8px;padding:10px;border:1px solid #e6e9ef">Prefill</button>
+        </div>
+        <div id="bookingStatus" class="small muted" style="margin-top:8px"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="feedback" style="margin-top:26px">
+    <div class="section-title">
+      <h2>Feedback & Help</h2>
+      <div class="small muted">Tell us what sucked or what rocked — we read everything</div>
+    </div>
+
+    <div class="form-card">
+      <form id="feedbackForm">
+        <label class="small">Name</label><input name="fname" id="f_name">
+        <label class="small">Contact (email or WhatsApp) *</label><input name="f_contact" id="f_contact" required>
+        <label class="small">Message *</label><textarea name="message" id="f_message" rows="3" required></textarea>
+
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button type="button" id="sendFeedback" class="action">Send Feedback</button>
+        </div>
+        <div id="feedbackStatus" class="small muted" style="margin-top:8px"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="account" style="margin-top:26px">
+    <div class="section-title">
+      <h2>Your Account (demo)</h2>
+      <div class="small muted">Client-only demo: signup/login stored locally in your browser</div>
+    </div>
+
+    <div class="card account">
+      <div id="accountArea">
+        <div class="center muted">No one logged in. Use the Login button top-right to sign up or login (client-only demo).</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="margin-top:26px; margin-bottom:30px">
+    <h2>Contact & Links</h2>
+    <div class="card form-card">
+      <p>Email: <a href="mailto:reservations@nazakathotel.com">reservations@nazakathotel.com</a></p>
+      <p>Phone/WhatsApp: +92 300 1234567</p>
+      <p>LinkedIn: <a id="linkedInAnchor" href="#" target="_blank">Your LinkedIn</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap small muted">&copy; 2025 Nazakat Hotel — demo. Replace Formspree IDs and LinkedIn URL in the script before publishing.</div>
+</footer>
+
+<!-- Login modal -->
+<div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal" role="document" aria-labelledby="modalTitle">
+    <span class="close-x" id="closeModal">&times;</span>
+    <h3 id="modalTitle">Login / Sign up</h3>
+    <div class="small muted" style="margin-bottom:10px">Use a username + password (demo only). No email required.</div>
+    <input id="authUser" placeholder="username">
+    <input id="authPw" type="password" placeholder="password">
+    <div class="row" style="margin-top:6px">
+      <button id="authLogin">Login</button>
+      <button id="authSignup" style="background:var(--cta);color:#fff">Sign up</button>
+    </div>
+    <div id="authMsg" class="small muted" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<script>
+/* ========== CONFIG - REPLACE THESE BEFORE PUBLISHING ========== */
+const CONFIG = {
+  FORM_BOOKING: 'https://formspree.io/f/YOUR_BOOKING_FORM_ID', // replace
+  FORM_FEEDBACK: 'https://formspree.io/f/YOUR_FEEDBACK_FORM_ID', // replace
+  LINKEDIN: 'https://www.linkedin.com/in/nazakat-ullah-baig-niazi-000095268/' // replace
+};
+/* ============================================================ */
+
+document.getElementById('linkedin-btn').href = CONFIG.LINKEDIN;
+document.getElementById('linkedInAnchor').href = CONFIG.LINKEDIN;
+
+/* Smooth anchor scroll */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+/* Prefill helper */
+function prefill(room){
+  document.getElementById('b_room').value = room;
+  window.location.hash = '#booking';
+}
+
+/* Simple POST to Formspree */
+async function postToFormspree(url, formData){
+  try{
+    const resp = await fetch(url, {method:'POST', body: formData, headers:{'Accept':'application/json'}});
+    const json = await resp.json().catch(()=>({}));
+    return {ok: resp.ok, json};
+  }catch(e){
+    console.error(e);
+    return {ok:false, error:e};
+  }
+}
+
+/* Booking send */
+document.getElementById('sendBooking').addEventListener('click', async ()=>{
+  const status = document.getElementById('bookingStatus');
+  status.textContent = 'Sending...';
+  const form = document.getElementById('bookingForm');
+  const fd = new FormData(form);
+  fd.append('source','nazakat_site_booking');
+  fd.append('timestamp', new Date().toISOString());
+
+  const url = CONFIG.FORM_BOOKING;
+  if(url.includes('YOUR_BOOKING_FORM_ID')){ status.textContent = 'Configure Formspree booking URL in CONFIG.'; return }
+  const res = await postToFormspree(url, fd);
+  if(res.ok){ status.textContent = 'Booking submitted. Check your email.'; form.reset(); storeBookingLocally(Object.fromEntries(fd)); }
+  else{ status.textContent = 'Submission failed. Check console and Formspree settings.'; }
+});
+
+/* Feedback send */
+document.getElementById('sendFeedback').addEventListener('click', async ()=>{
+  const status = document.getElementById('feedbackStatus');
+  status.textContent = 'Sending...';
+  const form = document.getElementById('feedbackForm');
+  const fd = new FormData(form);
+  fd.append('source','nazakat_site_feedback');
+  fd.append('timestamp', new Date().toISOString());
+
+  const url = CONFIG.FORM_FEEDBACK;
+  if(url.includes('YOUR_FEEDBACK_FORM_ID')){ status.textContent = 'Configure Formspree feedback URL in CONFIG.'; return }
+  const res = await postToFormspree(url, fd);
+  if(res.ok){ status.textContent = 'Thanks — feedback sent.'; form.reset(); }
+  else{ status.textContent = 'Submission failed. Check console and Formspree settings.'; }
+});
+
+/* ======= Client-side demo auth & wallet (NOT SECURE) ======= */
+const storageKey = 'naz_users_v1';
+function loadUsers(){ try{return JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){return{}} }
+function saveUsers(u){ localStorage.setItem(storageKey, JSON.stringify(u)) }
+
+async function sha256(str){
+  const enc = new TextEncoder(); const data = enc.encode(str);
+  const hash = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function showAccountArea(){
+  const area = document.getElementById('accountArea');
+  const cur = sessionStorage.getItem('naz_cur_user');
+  if(!cur){ area.innerHTML = `<div class="center muted">No one logged in. Use the Login button top-right to sign up or login (client-only demo).</div>`; return }
+  const users = loadUsers(); const me = users[cur];
+  if(!me){ sessionStorage.removeItem('naz_cur_user'); showAccountArea(); return }
+  area.innerHTML = `
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong>${cur}</strong>
+        <div><button onclick="logout()" style="background:#f3f4f6;border:1px solid #e6e9ef;padding:8px;border-radius:8px">Logout</button></div>
+      </div>
+      <div style="margin-top:10px" class="wallet"><div>Wallet Balance</div><div><strong>₨ ${me.wallet||0}</strong></div></div>
+      <div style="margin-top:10px"><button onclick="addFundsPrompt()" style="padding:8px;border-radius:8px;border:0;background:var(--accent);color:#fff">Add Funds (demo)</button> <button onclick="showBookings()" style="padding:8px;border-radius:8px;border:1px solid #e6e9ef">My Bookings</button></div>
+      <div id="acctDetails" style="margin-top:10px"></div>
+    </div>`;
+}
+
+function openModal(){ document.getElementById('modalBackdrop').style.display = 'flex'; }
+function closeModal(){ document.getElementById('modalBackdrop').style.display = 'none'; }
+
+document.getElementById('openLogin').addEventListener('click', ()=>{ openModal(); document.getElementById('authMsg').textContent=''; });
+document.getElementById('closeModal').addEventListener('click', closeModal);
+document.getElementById('closeModal').addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+
+document.getElementById('authSignup').addEventListener('click', async ()=>{
+  const u = document.getElementById('authUser').value.trim(); const p = document.getElementById('authPw').value;
+  const msg = document.getElementById('authMsg');
+  if(!u||!p){ msg.textContent = 'username and password required'; return }
+  const users = loadUsers(); if(users[u]){ msg.textContent = 'username exists'; return }
+  const h = await sha256(p);
+  users[u] = {pw:h,wallet:0,bookings:[]}; saveUsers(users); sessionStorage.setItem('naz_cur_user', u); closeModal(); showAccountArea();
+});
+
+document.getElementById('authLogin').addEventListener('click', async ()=>{
+  const u = document.getElementById('authUser').value.trim(); const p = document.getElementById('authPw').value;
+  const msg = document.getElementById('authMsg');
+  if(!u||!p){ msg.textContent = 'username and password required'; return }
+  const users = loadUsers(); if(!users[u]){ msg.textContent = 'no such user'; return }
+  const h = await sha256(p);
+  if(users[u].pw!==h){ msg.textContent = 'wrong password'; return }
+  sessionStorage.setItem('naz_cur_user', u); closeModal(); showAccountArea();
+});
+
+function logout(){ sessionStorage.removeItem('naz_cur_user'); showAccountArea(); }
+
+function addFundsPrompt(){
+  const amt = prompt('Add funds (demo): amount in PKR');
+  const a = Number(amt);
+  if(!a||a<=0) return alert('invalid');
+  const u = sessionStorage.getItem('naz_cur_user'); const users = loadUsers(); users[u].wallet = (users[u].wallet||0)+a; saveUsers(users); showAccountArea();
+}
+
+function showBookings(){
+  const u = sessionStorage.getItem('naz_cur_user'); const users = loadUsers(); const me = users[u]||{};
+  const det = document.getElementById('acctDetails');
+  det.innerHTML = '<h4>Bookings</h4>' + (me.bookings && me.bookings.length ? `<ul>${me.bookings.map(b=>`<li>${b.room} ${b.checkin}→${b.checkout} (${b.name})</li>`).join('')}</ul>` : '<div class="muted">No bookings yet</div>');
+}
+
+/* store booking locally in user's profile (if logged in) */
+function storeBookingLocally(payload){
+  const u = sessionStorage.getItem('naz_cur_user'); if(!u) return;
+  const users = loadUsers(); users[u].bookings = users[u].bookings||[]; users[u].bookings.push(payload); saveUsers(users); showAccountArea();
+}
+
+/* Hook into postToFormspree to also store locally */
+const originalPost = postToFormspree;
+postToFormspree = async function(url, formData){
+  const res = await originalPost(url, formData);
+  try{
+    if(formData instanceof FormData){
+      const obj = {};
+      formData.forEach((v,k)=>{ obj[k]=v; });
+      if(obj.name) storeBookingLocally(obj);
+    }
+  }catch(e){}
+  return res;
+};
+
+/* Initialize account area on load */
+showAccountArea();
+
+/* UX: close modal on backdrop click */
+document.getElementById('modalBackdrop').addEventListener('click', function(e){
+  if(e.target === this) closeModal();
+});
+
+/* small accessibility: close with Escape */
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+
+</script>
+</body>
+</html>
